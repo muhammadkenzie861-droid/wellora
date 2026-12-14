@@ -18,13 +18,13 @@ const databerita = [
     {
         id: 3,
         img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=1460&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-       prafA: "olahraga",
+        prafA: "olahraga",
         prafB: "5 mnt baca",
         judul: "Rahasia Tidur Nyenyak Demi Produktivitas Maksimal",
         deskripsi: "Kualitas tidur menentukan metabolisme tubuh. Terapkan 4 kebiasaan malam ini untuk bangun<br> dengan energi penuh keesokan hari.",
     },
-    ];
-    
+];
+
 const daftarKartu = document.querySelector(".all-draf");
 const kartuAwal = document.querySelector(".edu-draf");
 
@@ -32,14 +32,14 @@ if (daftarKartu && kartuAwal) {
     databerita.forEach(({ id, prafA, prafB, judul, deskripsi }, index) => {
         const kartu = index === 0 ? kartuAwal : kartuAwal.cloneNode(true);
         const tautan = kartu.querySelector(".all-praf");
-
         tautan.href = `detail/detailberita.html?id=${id}`;
 
         kartu.querySelector(".praf-a").textContent = prafA;
         kartu.querySelector(".praf-b").textContent = prafB;
         kartu.querySelector(".loh").textContent = judul;
         kartu.querySelector(".loj").innerHTML = deskripsi;
-kartu.querySelector(".salad").src = databerita[index].img;
+        kartu.querySelector(".salad").src = databerita[index].img;
+
         if (index > 0) {
             daftarKartu.appendChild(kartu);
         }
